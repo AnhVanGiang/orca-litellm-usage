@@ -3,13 +3,38 @@
   "manifestVersion": 2,
   "id": "litellm-usage",
   "name": "LiteLLM Usage",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Budget and usage for your LiteLLM virtual keys, in a sidebar panel and the status bar.",
   "author": {
     "name": "AnhVanGiang"
   },
   "repository": "https://github.com/AnhVanGiang/orca-litellm-usage",
   "license": "MIT",
+  "icon": "assets/icon.png",
+  "cover": {
+    "path": "media/cover.png",
+    "alt": "LiteLLM Usage in the dark theme: connection cards with spend, budget and percent used, next to an add-connection form. Sample data."
+  },
+  "screenshots": [
+    {
+      "path": "media/screenshot-dark.png",
+      "alt": "Two connections at 24% and 92% of budget in the dark theme, next to a card flagged Unreachable that keeps its last numbers.",
+      "caption": "Every key at a glance",
+      "theme": "dark"
+    },
+    {
+      "path": "media/screenshot-light.png",
+      "alt": "The same connection cards in the light theme.",
+      "caption": "Light and dark",
+      "theme": "light"
+    },
+    {
+      "path": "media/screenshot-add.png",
+      "alt": "The empty panel with the add-connection form: optional label, base URL, virtual key and an import-from-environment button.",
+      "caption": "Add a connection",
+      "theme": "dark"
+    }
+  ],
   "engines": {
     "orca": ">=1.4.248"
   },
@@ -123,6 +148,5 @@
     {
       "kind": "settings:own"
     }
-  ],
-  "icon": "assets/icon.png"
+  ]
 }
