@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2a2547"/>
+      <stop offset="1" stop-color="#15131f"/>
+    </linearGradient>
+    <linearGradient id="arc" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#7dd3fc"/>
+      <stop offset="0.55" stop-color="#c4b5fd"/>
+      <stop offset="1" stop-color="#f0abfc"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <!-- track: 240 degree gauge centered at (256,290), radius 150 -->
+  <path d="M 126 365 A 150 150 0 1 1 386 365" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="40" stroke-linecap="round"/>
+  <!-- filled part, about 70% -->
+  <path d="M 126 365 A 150 150 0 0 1 367.5 189.6" fill="none" stroke="url(#arc)" stroke-width="40" stroke-linecap="round"/>
+  <!-- needle -->
+  <path d="M 256 290 L 337.7 216.4" stroke="#ffffff" stroke-width="22" stroke-linecap="round"/>
+  <circle cx="256" cy="290" r="30" fill="#ffffff"/>
+  <circle cx="256" cy="290" r="12" fill="#15131f"/>
+</svg>

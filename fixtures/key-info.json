@@ -1,0 +1,18 @@
+{
+  "key": "sk-test-REDACTED-TOPLEVEL",
+  "info": {
+    "token": "sk-test-REDACTED-HASH",
+    "key_name": "sk-...CTED",
+    "key_alias": "team-key",
+    "spend": 12.5,
+    "max_budget": 50,
+    "budget_duration": "30d",
+    "budget_reset_at": "2026-12-31T00:00:00Z",
+    "expires": null,
+    "models": ["model-a", "model-b"],
+    "tpm_limit": null,
+    "rpm_limit": 60,
+    "metadata": { "secret_note": "sk-test-REDACTED-NESTED" },
+    "user_id": "someone@example.com"
+  }
+}

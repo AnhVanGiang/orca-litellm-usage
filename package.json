@@ -1,0 +1,14 @@
+{
+  "name": "orca-litellm-usage",
+  "private": true,
+  "description": "Development tooling only. The plugin itself has no runtime dependencies.",
+  "scripts": {
+    "typecheck": "orca plugin types . && tsc -p .",
+    "test": "orca plugin test .",
+    "check": "orca plugin validate . && orca plugin check ."
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  }
+}

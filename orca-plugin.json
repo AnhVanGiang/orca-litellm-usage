@@ -1,0 +1,128 @@
+{
+  "$schema": "https://raw.githubusercontent.com/stablyai/orca/main/docs/schemas/plugins/orca-plugin.v2.schema.json",
+  "manifestVersion": 2,
+  "id": "litellm-usage",
+  "name": "LiteLLM Usage",
+  "version": "0.1.0",
+  "description": "Budget and usage for your LiteLLM virtual keys, in a sidebar panel and the status bar.",
+  "author": {
+    "name": "AnhVanGiang"
+  },
+  "repository": "https://github.com/AnhVanGiang/orca-litellm-usage",
+  "license": "MIT",
+  "engines": {
+    "orca": ">=1.4.248"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "panels": [
+      {
+        "id": "usage",
+        "title": "LiteLLM Usage",
+        "icon": "gauge",
+        "entry": "src/panel.tsx",
+        "ui": "components"
+      }
+    ],
+    "commands": [
+      {
+        "id": "refresh",
+        "title": "LiteLLM Usage: refresh now"
+      }
+    ],
+    "statusBarItems": [
+      {
+        "id": "summary",
+        "text": "LLM",
+        "icon": "gauge",
+        "tone": "neutral",
+        "tooltip": "LiteLLM Usage",
+        "command": "refresh"
+      }
+    ],
+    "settings": [
+      {
+        "key": "pollMinutes",
+        "title": "Refresh interval (minutes)",
+        "type": "integer",
+        "default": 5,
+        "minimum": 1,
+        "maximum": 60,
+        "description": "How often the worker asks each gateway for usage. Each poll is one GET per connection."
+      },
+      {
+        "key": "staleMinutes",
+        "title": "Mark data stale after (minutes)",
+        "type": "integer",
+        "default": 15,
+        "minimum": 1,
+        "maximum": 1440,
+        "description": "Cached numbers older than this are shown as stale. Set it above the refresh interval, or every card reads stale between polls."
+      },
+      {
+        "key": "timeoutSeconds",
+        "title": "Request timeout (seconds)",
+        "type": "integer",
+        "default": 10,
+        "minimum": 2,
+        "maximum": 60,
+        "description": "How long to wait for one gateway before showing it as unreachable."
+      },
+      {
+        "key": "warnPercent",
+        "title": "Warning at (% of budget)",
+        "type": "integer",
+        "default": 70,
+        "minimum": 1,
+        "maximum": 100,
+        "description": "Status-bar tone turns to warning at this share of the budget. Cards add a text note at this share."
+      },
+      {
+        "key": "dangerPercent",
+        "title": "Danger at (% of budget)",
+        "type": "integer",
+        "default": 90,
+        "minimum": 1,
+        "maximum": 100,
+        "description": "Tone turns to danger at this share. Values below the warning level are raised to it."
+      },
+      {
+        "key": "currencySymbol",
+        "title": "Currency symbol",
+        "type": "string",
+        "default": "$",
+        "maxLength": 4,
+        "description": "Shown before amounts. LiteLLM reports spend in the deployment's own units; this only changes the label."
+      },
+      {
+        "key": "authHeader",
+        "title": "Auth header",
+        "type": "string",
+        "default": "authorization-bearer",
+        "enum": [
+          "authorization-bearer",
+          "x-litellm-api-key"
+        ],
+        "enumLabels": [
+          "Authorization: Bearer",
+          "x-litellm-api-key"
+        ],
+        "description": "How the virtual key is sent to the gateway. Change it only if your proxy expects x-litellm-api-key instead of a Bearer token."
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "storage:own"
+    },
+    {
+      "kind": "secrets:own"
+    },
+    {
+      "kind": "settings:own"
+    }
+  ],
+  "icon": "assets/icon.png"
+}
